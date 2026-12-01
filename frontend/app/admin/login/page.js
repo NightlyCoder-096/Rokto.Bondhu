@@ -11,7 +11,7 @@ export default function AdminLogin() {
     e.preventDefault();
     setErr("");
     try {
-      const res = await fetch("http://localhost:5000/api/admin/login", {
+      const res = await fetch("https://rokto-bondhu-t86b.onrender.com/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

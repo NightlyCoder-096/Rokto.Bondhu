@@ -9,7 +9,7 @@ export default function Dashboard() {
   const load = async () => {
     const token = localStorage.getItem("adminToken");
     if (!token) { router.push("/admin/login"); return; }
-    const res = await fetch("http://localhost:5000/api/donors", { headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch("https://rokto-bondhu-t86b.onrender.com/api/donors", { headers: { Authorization: `Bearer ${token}` } });
     const data = await res.json();
     setDonors(Array.isArray(data) ? data : []);
   };
@@ -19,7 +19,7 @@ export default function Dashboard() {
   const del = async (id) => {
     if (!confirm("Delete this donor?")) return;
     const token = localStorage.getItem("adminToken");
-    await fetch(`http://localhost:5000/api/donors/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    await fetch(`https://rokto-bondhu-t86b.onrender.com/api/donors/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
     load();
   };
 

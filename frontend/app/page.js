@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
 const DIVISIONS = ["Dhaka", "Chattogram", "Rangpur", "Rajshahi", "Khulna", "Barishal", "Sylhet", "Mymensingh"];
 
-const API = "http://localhost:5000/api/donors";
+const API = "https://rokto-bondhu-t86b.onrender.com/api/donors";
 
 export default function Home() {
   const [donors, setDonors] = useState([]);
