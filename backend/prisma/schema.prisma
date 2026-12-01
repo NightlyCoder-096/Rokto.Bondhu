@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Donor {
+  id               String    @id @default(uuid())
+  fullName         String
+  phone            String    @unique
+  bloodGroup       String
+  division         String
+  district         String
+  lastDonationDate DateTime?
+  isAvailable      Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+}
+
+model Admin {
+  id       String @id @default(uuid())
+  username String @unique
+  password String
+}
